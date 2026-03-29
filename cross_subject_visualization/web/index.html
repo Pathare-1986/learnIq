@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross Subject Visualization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Cross Subject Dependency Graph</h1>
+      <p>Visual map of topic prerequisites across Mathematics and Physics.</p>
+    </header>
+
+    <section class="controls">
+      <div class="control-group">
+        <h3>View</h3>
+        <label><input type="checkbox" id="studentProgressView" /> Student Learning Path</label>
+      </div>
+      <div class="control-group">
+        <h3>Topics</h3>
+        <label><input type="checkbox" id="showMath" checked /> Mathematics</label>
+        <label><input type="checkbox" id="showPhysics" checked /> Physics</label>
+      </div>
+      <div class="control-group">
+        <h3>Connections</h3>
+        <label><input type="checkbox" id="showIntra" checked /> Same-subject links</label>
+        <label><input type="checkbox" id="showCross" checked /> Cross-subject links</label>
+      </div>
+      <div class="control-group">
+        <h3>Display</h3>
+        <label><input type="checkbox" id="showCodes" checked /> Show topic codes</label>
+        <label><input type="checkbox" id="showNames" checked /> Show topic names</label>
+      </div>
+      <button id="resetView" class="btn-reset" type="button">Reset View</button>
+    </section>
+
+    <section class="legend">
+      <div><span class="dot math"></span> Mathematics</div>
+      <div><span class="dot phy"></span> Physics</div>
+      <div><span class="edge-chip intra"></span> Same subject link</div>
+      <div><span class="edge-chip cross"></span> Cross subject link</div>
+    </section>
+
+    <section class="summary">
+      <article class="summary-card">
+        <h4>Visible Topics</h4>
+        <p id="visibleTopics">0</p>
+      </article>
+      <article class="summary-card">
+        <h4>Visible Links</h4>
+        <p id="visibleLinks">0</p>
+      </article>
+      <article class="summary-card">
+        <h4>Cross Subject Links</h4>
+        <p id="crossLinks">0</p>
+      </article>
+    </section>
+
+    <section id="studentStatusStrip" class="student-status hidden" aria-live="polite">
+      <h4>Student 101 Status</h4>
+      <div class="student-status-grid">
+        <div class="status-pill mastered">Mastered: <strong id="masteredCount">0</strong></div>
+        <div class="status-pill partial">Partial: <strong id="partialCount">0</strong></div>
+        <div class="status-pill failed">Failed: <strong id="failedCount">0</strong></div>
+        <div class="status-pill not-attempted">Not Attempted: <strong id="notAttemptedCount">0</strong></div>
+      </div>
+    </section>
+
+    <section class="canvas-wrap">
+      <svg id="graphCanvas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet"></svg>
+    </section>
+
+    <section class="topic-info">
+      <h3>Selected Topic</h3>
+      <p id="selectedTopic">Click a node to inspect prerequisite and dependent relationships.</p>
+    </section>
+  </main>
+
+  <script src="graph-data.js"></script>
+  <script src="student-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
